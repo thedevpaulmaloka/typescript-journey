@@ -1,0 +1,12 @@
+# .gitattributes
+# Store and check out all text files with LF line endings
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files: never convert
+*.png binary
+*.jpg binary
+*.ico binary

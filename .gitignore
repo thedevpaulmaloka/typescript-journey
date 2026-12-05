@@ -1,0 +1,18 @@
+# .gitignore
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Secrets: never commit real env files, only the example
+.env
+.env.*
+!.env.example
+
+# OS clutter
+Thumbs.db
+.DS_Store

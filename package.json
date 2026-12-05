@@ -1,0 +1,23 @@
+{
+  "name": "typescript-journey",
+  "private": true,
+  "version": "0.0.0",
+  "description": "My path from entry-level to senior TypeScript engineer: daily exercises, katas and projects, every change shipped through a reviewed PR.",
+  "scripts": {},
+  "keywords": [
+    "typescript",
+    "learning",
+    "portfolio"
+  ],
+  "author": "Paul Maloka",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module"
+}
