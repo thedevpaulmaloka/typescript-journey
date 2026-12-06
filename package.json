@@ -3,7 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "description": "My path from entry-level to senior TypeScript engineer: daily exercises, katas and projects, every change shipped through a reviewed PR.",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc",
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts"
+  },
   "keywords": [
     "typescript",
     "learning",
