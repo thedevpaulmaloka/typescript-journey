@@ -1,0 +1,27 @@
+// tsconfig.json
+{
+  "compilerOptions": {
+    // Strictness
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+
+    // Environment: Node 26
+    "target": "es2025",
+    "module": "nodenext",
+    "types": ["node"],
+
+    // Running .ts directly with Node (type stripping)
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    // Speed
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
