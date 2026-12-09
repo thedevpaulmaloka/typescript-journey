@@ -2,6 +2,7 @@
 import eslint from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
+import globals from "globals";
 
 export default defineConfig(
   // ESLint's own recommended rules for JavaScript
@@ -25,10 +26,13 @@ export default defineConfig(
     },
   },
 
-  // eslint.config.js (last config object)
-  // JavaScript files (.js, .mjs, .cjs) are outside tsconfig, so skip type-aware rules for them
+  // JavaScript files (.js, .mjs, .cjs) are outside tsconfig, so skip type-aware rules for them.
+  // They run on Node, so declare Node's globals (process, Buffer, and so on).
   {
     files: ["**/*.{js,mjs,cjs}"],
     extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: {
+      globals: globals.node,
+    },
   },
 );
