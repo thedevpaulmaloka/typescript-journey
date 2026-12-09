@@ -6,7 +6,9 @@
   "scripts": {
     "typecheck": "tsc",
     "start": "node src/index.ts",
-    "dev": "node --watch src/index.ts"
+    "dev": "node --watch src/index.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "typescript",
@@ -26,6 +28,7 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "prettier": "3.10.2",
     "typescript": "^7.0.2"
   }
 }
