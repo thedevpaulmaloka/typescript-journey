@@ -25,9 +25,10 @@ export default defineConfig(
     },
   },
 
-  // This config file is JavaScript outside tsconfig, so skip type-aware rules for .js files
+  // eslint.config.js (last config object)
+  // JavaScript files (.js, .mjs, .cjs) are outside tsconfig, so skip type-aware rules for them
   {
-    files: ["**/*.js"],
+    files: ["**/*.{js,mjs,cjs}"],
     extends: [tseslint.configs.disableTypeChecked],
   },
 );
