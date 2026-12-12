@@ -29,6 +29,10 @@ pnpm start
 
 - ✅ Phase 0: Setup and baseline (in progress)
 
+## Code review
+
+Every change lands through a pull request reviewed by CodeRabbit. [REVIEW_INSIGHTS.md](./REVIEW_INSIGHTS.md) tracks the feedback I've received and the patterns I'm working on.
+
 ## License
 
 MIT
