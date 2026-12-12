@@ -1,6 +1,3 @@
-// src/index.ts
-export function greet(name: string): string {
-  return `Hello, ${name}!`;
-}
+import { greet } from "./greet.ts";
 
 console.log(greet("TypeScript"));
