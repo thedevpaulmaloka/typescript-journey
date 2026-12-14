@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       # Installs the pnpm version pinned in package.json
       - uses: pnpm/action-setup@v6
