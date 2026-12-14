@@ -110,7 +110,7 @@ Short daily notes from my TypeScript Track: what I did, what I learned, what sur
 **What I learned:**
 
 - `tsc` checks types; a linter catches type-correct code that's probably wrong, such as a Promise nobody awaits.
-- A floating Promise can finish out of order and hide errors. Fix it with `await`, `.catch()`, or `void` when fire-and-forget is intentional.
+- A floating Promise can finish out of order and hide errors. Fix it with `await` or `.catch()`. `void` only marks a fire-and-forget call as intentional for the linter; it doesn't handle rejections, so it still needs a `.catch()`.
 - An `async` function without `await` is suspicious: either an `await` is missing or `async` isn't needed.
 - Package aliasing (`name@npm:real-package@version`) let me run TypeScript 6 for ESLint and TypeScript 7 for `tsc` side by side.
 - Prettier is pinned with `--save-exact` because even minor versions can change formatting.
