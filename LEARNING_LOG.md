@@ -1,6 +1,6 @@
 # Learning log
 
-Short daily notes from my TypeScript Track: what I did, what I learned, what surprised me and what's still unclear. Entries are oldest first, so the log reads as the story of the journey.
+Short notes from each study session on my TypeScript Track: what I did, what I learned, what surprised me and what's still unclear. I also study on a separate Drizzle track, so not every day has an entry. Entries are oldest first, so the log reads as the story of the journey.
 
 ## 2026-12-01: Day 1: Diagnostic
 

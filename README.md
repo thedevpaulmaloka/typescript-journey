@@ -2,7 +2,7 @@
 
 # typescript-journey
 
-My path from entry-level to senior TypeScript engineer: daily exercises, katas and projects, with every change shipped through a pull request reviewed by CodeRabbit.
+My path from entry-level to senior TypeScript engineer: exercises for each study session, katas and projects, with every change shipped through a pull request reviewed by CodeRabbit.
 
 ## About
 
@@ -31,7 +31,7 @@ pnpm start
 
 ## Learning log
 
-[LEARNING_LOG.md](./LEARNING_LOG.md) has short daily notes on what I learned, what surprised me and what's still unclear.
+[LEARNING_LOG.md](./LEARNING_LOG.md) has short notes from each study session on what I learned, what surprised me and what's still unclear.
 
 ## Code review
 
