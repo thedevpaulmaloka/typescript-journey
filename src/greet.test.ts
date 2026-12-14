@@ -13,4 +13,8 @@ describe("greet", () => {
   it("trims whitespace around the name", () => {
     expect(greet("  Paul  ")).toBe("Hello, Paul!");
   });
+
+  it("falls back to a generic greeting when the name has only whitespace", () => {
+    expect(greet("   ")).toBe("Hello, there!");
+  });
 });
