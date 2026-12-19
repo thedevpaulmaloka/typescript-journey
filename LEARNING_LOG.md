@@ -140,3 +140,64 @@ Short notes from each study session on my TypeScript Track: what I did, what I l
 **What surprised me:** A one-line edge-case test immediately found `"Hello, !"`, a bug I hadn't noticed.
 
 **Still unclear:** how CI will run these checks automatically on GitHub.
+
+## 2026-12-14: Week 2, Day 4: Restoring a test, publishing this log, and CI
+
+**What I did:** Noticed that PR #5 had merged only three of the four tests its description promised, and restored the missing one in PR #6. Published this learning log in PR #7. Added GitHub Actions CI in PR #8 and protected `main` with a ruleset.
+
+**What I learned:**
+
+- A PR description has to match the code. I'll count the tests and re-read the diff before opening a PR.
+- To prove a test can catch a bug, break the code on purpose, watch it fail, then restore it, and check `git diff --stat` before committing.
+- `void` only tells the linter a fire-and-forget call is intentional. It doesn't handle rejections, so it still needs `.catch()`.
+- Partially accepting a review comment is a valid answer: I didn't invent entries for days I wasn't studying, but I fixed the wording that implied I had.
+- CI runs my checks on a clean Linux machine for every PR, so "works on my machine" isn't enough anymore.
+- Windows ignores file name case and Linux doesn't, so a wrong-case import can pass locally and fail in CI.
+- Least privilege applies to CI too: read-only permissions, and no persisted checkout credentials.
+- A ruleset makes CI mandatory. The PR check is the gate; the run on `main` after merging is only a safety net.
+
+**What surprised me:** CodeRabbit corrected something my mentor had taught me. Reviews are for everyone's work.
+
+**Still unclear:** how pinning actions to commit SHAs works with Dependabot.
+
+**Next:** Update REVIEW_INSIGHTS.md, add a PR template and `.coderabbit.yaml`, then finish Milestone 4.
+
+## 2026-12-16: Week 2, Day 5: Review insights, PR template and CodeRabbit config
+
+**What I did:** Logged review insights from PRs #5–#8, added a pull request template, and configured CodeRabbit with `.coderabbit.yaml`. Shipped PRs #9, #10 and #11, the first ones gated by a required CI check. That completes Phase 0's setup.
+
+**What I learned:**
+
+- The PR check is the real gate: it runs before the merge. The CI run on `main` happens after the merge, so it can only report a problem.
+- `persist-credentials: false` protects against malicious code running inside the CI job, such as a compromised dependency reading the token.
+- To check a description against the diff: `git diff main...HEAD --stat`, then count instead of eyeballing (`grep -c`). Insertions and deletions in `--stat` can confirm a claim on their own.
+- In Git Bash, long `git diff` output opens in a pager: `q` quits, or use `git --no-pager diff`.
+- A PR template only works once it's on `main`, and HTML comments in it guide the writer without appearing in the published PR.
+- Mechanical rules belong in ESLint; judgement calls belong in CodeRabbit's path instructions. Don't duplicate one in the other.
+- CodeRabbit's run configuration shows which config file it used, and its pre-merge checks compare my PR description with the template.
+
+**What surprised me:** "Description doesn't match content" became my first recurring review category, so I built reminders for it into the PR template.
+
+**Still unclear:** how much stricter reviews will feel when I switch CodeRabbit to the `assertive` profile.
+
+**Next:** Week 2 checkpoint, then Phase 1.
+
+## 2026-12-18: Week 2, Day 6: Week 2 checkpoint and timed challenge
+
+**What I did:** Took the Week 2 checkpoint (7/10, up from 5/10 in Week 1), did a 3-question retry, and attempted a 20-minute timed challenge, `shippingCost`. I only finished the guard clauses in time, then completed the function untimed.
+
+**What I learned:**
+
+- Relational comparisons with `NaN` (`<`, `>`, `<=`, `>=`) are always `false`, so `NaN` slips past range checks like `< 0` and `> 150`. `Number.isInteger` or `Number.isFinite` catches it.
+- `Number.isFinite` rejects non-numbers at runtime but isn't a type guard, so I still need `typeof` for TypeScript to narrow.
+- `.catch` needs a handler function, written inline (`.catch((error: unknown) => { … })`) or named (`.catch(logError)`). Passing something that isn't a function doesn't handle the rejection.
+- The boundary value is the number written in the condition: for `>= 18`, test `18`, not just `17`.
+- Test inputs should come from different equivalence classes. Three inputs from the same class are really one test.
+- Naming a principle isn't enough; I have to apply it to the specific case.
+- To find test gaps, ask "if someone changed this line, which test would fail?" Changing `Math.ceil` to `Math.floor` wouldn't fail any of my tests.
+
+**What surprised me:** My shipping function was correct, but my tests didn't touch the most complex line in it.
+
+**Still unclear:** how to plan my time in a timed challenge so I get to the tests.
+
+**Next:** Write the shipping tests from a classes-and-boundaries table, then start Phase 1.
