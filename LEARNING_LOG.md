@@ -188,9 +188,9 @@ Short notes from each study session on my TypeScript Track: what I did, what I l
 
 **What I learned:**
 
-- Every comparison with `NaN` is `false`, so `NaN` slips past range checks like `< 0` and `> 150`. `Number.isInteger` or `Number.isFinite` catches it.
+- Relational comparisons with `NaN` (`<`, `>`, `<=`, `>=`) are always `false`, so `NaN` slips past range checks like `< 0` and `> 150`. `Number.isInteger` or `Number.isFinite` catches it.
 - `Number.isFinite` rejects non-numbers at runtime but isn't a type guard, so I still need `typeof` for TypeScript to narrow.
-- `.catch` needs a function: `.catch((error: unknown) => { … })`, not `.catch(error)`.
+- `.catch` needs a handler function, written inline (`.catch((error: unknown) => { … })`) or named (`.catch(logError)`). Passing something that isn't a function doesn't handle the rejection.
 - The boundary value is the number written in the condition: for `>= 18`, test `18`, not just `17`.
 - Test inputs should come from different equivalence classes. Three inputs from the same class are really one test.
 - Naming a principle isn't enough; I have to apply it to the specific case.
