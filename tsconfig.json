@@ -23,5 +23,5 @@
     // Speed
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "phase-*/**/*"]
 }
