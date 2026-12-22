@@ -18,6 +18,7 @@ describe("shippingCost", () => {
 
   // Base tier, up to and including its boundary of 5 kg.
   it("charges 50 for kilograms up to and including 5kg", () => {
+    expect(shippingCost(0.1)).toBe(50);
     expect(shippingCost(2)).toBe(50);
     expect(shippingCost(4.5)).toBe(50);
     expect(shippingCost(5)).toBe(50);
