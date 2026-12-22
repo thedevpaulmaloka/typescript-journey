@@ -15,14 +15,14 @@ reviews:
       enabled: false
 
   path_instructions:
-    - path: "src/**/*.ts"
+    - path: "**/*.ts"
       instructions: |
         This repo uses strict TypeScript, ESLint and Prettier, so skip formatting and lint-rule comments. Focus on judgement:
         - Type assertions (`as`) or non-null assertions (`!`) that silence the compiler instead of proving a type
         - Runtime validation inside typed code; validation belongs at boundaries where `unknown` data enters
         - Side effects at module top level, outside the entry point `src/index.ts`
         - Behavior that no test covers
-    - path: "src/**/*.test.ts"
+    - path: "**/*.test.ts"
       instructions: |
         Check that tests cover different equivalence classes and edge cases (empty, whitespace-only, boundaries), that each test checks one behavior, and that test names describe that behavior.
     - path: "**/*.md"
