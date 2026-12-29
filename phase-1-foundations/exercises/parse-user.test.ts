@@ -12,7 +12,8 @@ describe("parseUser", () => {
   });
 
   it("returns null if input is an array", () => {
-    expect(parseUser(["a", "b", "c"])).toBeNull();
+    const input = Object.assign([], { name: "Paul", age: 28 });
+    expect(parseUser(input)).toBeNull();
   });
 
   it("returns null if name property is missing", () => {
