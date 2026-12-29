@@ -8,26 +8,24 @@ export function parseUser(input: unknown): User | null {
     return null;
   }
 
-  // name: present, a string, and not blank once trimmed
-  if (!("name" in input) || typeof input.name !== "string") {
+  // name: read once, so every check and the result use the same value
+  const rawName = "name" in input ? input.name : undefined;
+  if (typeof rawName !== "string") {
     return null;
   }
-  const trimmed = input.name.trim();
+  const trimmed = rawName.trim();
   if (trimmed === "") {
     return null;
   }
 
-  // age: present, a whole number, within 0–150 inclusive
-  if (
-    !("age" in input) ||
-    typeof input.age !== "number" ||
-    !Number.isInteger(input.age)
-  ) {
+  // age: read once, then check the local copy
+  const rawAge = "age" in input ? input.age : undefined;
+  if (typeof rawAge !== "number" || !Number.isInteger(rawAge)) {
     return null;
   }
-  if (input.age < 0 || input.age > 150) {
+  if (rawAge < 0 || rawAge > 150) {
     return null;
   }
 
-  return { name: trimmed, age: input.age };
+  return { name: trimmed, age: rawAge };
 }
