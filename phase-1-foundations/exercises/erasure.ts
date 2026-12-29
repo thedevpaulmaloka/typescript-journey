@@ -1,6 +1,6 @@
 import { parseUser, type User } from "./parse-user.ts";
 
-export function describeUser(user: User): string {
+function describeUser(user: User): string {
   return `${user.name} is ${String(user.age)}`;
 }
 
