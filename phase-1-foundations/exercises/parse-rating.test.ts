@@ -9,6 +9,7 @@ describe("parseRating", () => {
 
   it("returns null if input is outside the boundary 1 -5 (inclusive)", () => {
     expect(parseRating(0)).toBeNull();
+    expect(parseRating(0.5)).toBeNull();
     expect(parseRating(5.5)).toBeNull();
   });
 
